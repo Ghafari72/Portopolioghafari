@@ -1,0 +1,260 @@
+/* Import Font Keren (Poppins) dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Reset & Variabel Warna --- */
+:root {
+    --bg-color: #0f172a;        /* Latar belakang gelap */
+    --card-bg: #1e293b;         /* Warna kartu */
+    --text-color: #e2e8f0;      /* Warna teks utama */
+    --accent-color: #38bdf8;    /* Biru Neon (Teknik Jaringan) */
+    --hover-color: #0ea5e9;     /* Biru lebih gelap untuk hover */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Scroll halus saat klik menu */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Navbar dengan Efek Kaca (Glassmorphism) --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.8); /* Transparan */
+    backdrop-filter: blur(10px); /* Efek Blur */
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+/* Efek garis bawah saat hover menu */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section (Bagian Atas) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    padding-top: 80px;
+    animation: fadeIn 1.5s ease-in-out; /* Animasi Muncul */
+}
+
+.hero-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); /* Efek cahaya (Glow) */
+    margin-bottom: 1.5rem;
+    transition: transform 0.5s;
+}
+
+.hero-photo:hover {
+    transform: rotate(5deg) scale(1.1);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero h2 span {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #94a3b8;
+    max-width: 600px;
+}
+
+/* Tombol Keren */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, var(--accent-color), var(--hover-color));
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px); /* Tombol naik saat hover */
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.6);
+}
+
+/* --- Section Umum --- */
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Garis hiasan di bawah judul section */
+.section h2::after {
+    content: '';
+    width: 50%;
+    height: 3px;
+    background: var(--accent-color);
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    border-radius: 5px;
+}
+
+/* Highlight teks span di About */
+#about span {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* --- Projects / Pengalaman (Kartu) --- */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsif otomatis */
+    gap: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek Hover Kartu */
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.card p span {
+    color: #cbd5e1;
+    font-style: italic;
+}
+
+/* --- Footer --- */
+footer {
+    background: #020617;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer span {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* --- Animasi Keyframes --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsif (Tampilan HP) --- */
+@media (max-width: 768px) {
+    nav {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .section {
+        padding: 60px 5%;
+    }
+}
